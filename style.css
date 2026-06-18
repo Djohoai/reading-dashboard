@@ -1,0 +1,141 @@
+/* Le sélecteur :root représente tout le document (la racine). 
+   C'est l'endroit parfait pour stocker nos variables globales. */
+:root {
+    /* On crée nos variables avec deux tirets devant '--' */
+    --bg-principal: #f0f3f5;
+    --bg-carte: #ffffff;
+    --texte-sombre: #2c3e50;
+    --texte-clair: #7f8c8d;
+    
+    /* Nos couleurs thématiques */
+    --couleur-romance: #ff7675;
+    --couleur-thriller: #2d3436;
+    --couleur-temps: #0984e3;
+    --couleur-objectif: #00b894;
+    
+    /* Une variable pour les arrondis */
+    --arrondi: 12px;
+}
+
+/* Application des variables de base */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    /* On utilise la variable avec la fonction var() */
+    background-color: var(--bg-principal);
+    color: var(--texte-sombre);
+    margin: 0;
+    padding: 20px;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.main-header h1 {
+    margin: 0;
+    color: var(--texte-sombre);
+}
+
+.main-header p {
+    color: var(--texte-clair);
+    margin-top: 5px;
+}
+
+/* 1. On transforme le conteneur en grille */
+/* PAR DÉFAUT (Pour les téléphones) : On affiche une seule colonne */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Une seule colonne, les cartes s'empilent proprement */
+    gap: 20px;
+}
+
+/* MÉDIA QUERY : Si l'écran fait AU MOINS 768px de large (Tablettes et Ordinateurs) */
+@media (min-width: 768px) {
+    .stats-grid {
+        /* On passe à 4 colonnes côte à côte uniquement sur grand écran */
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* 2. Style de base pour toutes les cartes */
+.card {
+    background-color: var(--bg-carte);
+    padding: 25px;
+    border-radius: var(--arrondi); /* Utilisation de notre variable d'arrondi */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    border-top: 6px solid var(--texte-clair); /* Bordure par défaut */
+}
+
+/* Styles pour le gros chiffre au centre */
+.chiffre {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.card p:last-child {
+    color: var(--texte-clair);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* 3. Personnalisation de la bordure du haut grâce à nos variables couleurs */
+.card-romance { border-top-color: var(--couleur-romance); }
+.card-thriller { border-top-color: var(--couleur-thriller); }
+.card-temps { border-top-color: var(--couleur-temps); }
+.card-objectif { border-top-color: var(--couleur-objective); }
+
+
+/* On applique ce design complexe UNIQUEMENT sur grand écran */
+@media (min-width: 768px) {
+    
+    /* On change la grille pour avoir seulement 3 colonnes au lieu de 4 */
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* La carte Temps prendra 2 colonnes de large */
+    .card-temps {
+        grid-column: span 2;
+    }
+
+    /* La carte Objectif prendra TOUTE la largeur de la grille (3 colonnes) */
+    .card-objectif {
+        grid-column: span 3;
+        /* Petite touche design : on réaligne son contenu horizontalement */
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+    
+    /* Ajustement pour que le texte reste propre dans la grande carte */
+    .card-objectif .chiffre {
+        margin: 0;
+    }
+}
+
+/* Quand la classe .dark-theme est active sur le body, on change la palette */
+body.dark-theme {
+    --bg-principal: #1e272e; /* Fond très sombre */
+    --bg-carte: #2d3436;      /* Cartes grises foncées */
+    --texte-sombre: #f5f6fa;  /* Le texte devient blanc/clair */
+    --texte-clair: #dcdde1;   /* Le texte secondaire devient gris clair */
+}
+
+/* Un petit peu de style pour notre bouton de thème */
+#bouton-theme {
+    background-color: var(--texte-sombre);
+    color: var(--bg-principal);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    width: auto; /* Pour éviter qu'il prenne toute la largeur */
+}
+
